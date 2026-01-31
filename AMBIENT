@@ -1,0 +1,27 @@
+wait("0.05")
+local Lighting = game:GetService("Lighting")
+
+for _,v in ipairs(Lighting:GetChildren()) do
+	if v:IsA("ColorCorrectionEffect") or v:IsA("BloomEffect") then
+		v:Destroy()
+	end
+end
+
+local cc = Instance.new("ColorCorrectionEffect")
+cc.Saturation = 2
+cc.Contrast = 1
+cc.Brightness = 0.2
+cc.Parent = Lighting
+
+Lighting.Brightness = 3
+Lighting.Ambient = Color3.fromRGB(255,255,255)
+Lighting.OutdoorAmbient = Color3.fromRGB(255,255,255)
+
+task.spawn(function()
+	while true do
+		if not cc.Parent then
+			cc.Parent = Lighting
+		end
+		task.wait(2)
+	end
+end)
